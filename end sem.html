@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Picture Preview</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      font-size: 14px;
+    }
+
+    #preview {
+      width: 120px;
+      height: 120px;
+      border: 2px dashed #aaa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    #preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Upload and Preview Profile Picture</h2>
+
+  <input type="file" id="imageInput" accept="image/*" />
+
+  <div id="preview">
+    <span>No image selected</span>
+  </div>
+
+  <button onclick="removeImage()">Remove Image</button>
+
+  <script>
+    const fileInput = document.getElementById("imageInput");
+    const preview = document.getElementById("preview");
+
+    // Load saved image when page loads
+    window.onload = function () {
+      const savedImage = localStorage.getItem("profileImage");
+      if (savedImage) {
+        showImage(savedImage);
+      }
+    };
+
+    // When user selects a new image
+    fileInput.addEventListener("change", function (event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+
+      reader.onload = function (e) {
+        const imageData = e.target.result;
+        localStorage.setItem("profileImage", imageData); // Save locally
+        showImage(imageData);
+      };
+
+      reader.readAsDataURL(file);
+    });
+
+    // Function to display image
+    function showImage(src) {
+      preview.innerHTML = `<img src="${src}" alt="Profile Preview" />`;
+    }
+
+    // Remove image function
+    function removeImage() {
+      localStorage.removeItem("profileImage");
+      preview.innerHTML = "<span>No image selected</span>";
+      fileInput.value = "";
+    }
+  </script>
+
+</body>
+</html>
